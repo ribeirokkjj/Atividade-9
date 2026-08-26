@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <h2>Cadastro de Animais</h2>
 
-        <form action="" method="POST">
+        <form action="cadastrar_pet.php" method="POST">
             <label for="nome">Nome:</label>
             <input required type="text" name="nome" id="nome">
             <br><br>
@@ -70,7 +70,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <br><br>
 
             <label for="dono">Dono:</label>
-            <input required type="dono" name="dono" id="dono">
+            <select name="dono" id="">
+                <?php
+                    $sql_usuarios = "SELECT id, nome FROM usuarios ORDER BY nome ASC";
+                    $result_usuarios = $conexao->query($sql_usuarios);
+
+                    if ($result_usuarios && $result_usuarios->num_rows > 0) {
+                        while ($usuario = $result_usuarios->fetch_assoc()) {
+                            if ($usuario['id'] != 1) {
+                            echo "<option value='" . $usuario['id'] . "'>" . htmlspecialchars($usuario['nome']) . "</option>";
+                            }
+
+                        }
+                    }
+                ?>
+            </select>
             <br><br>
             
             <button type="submit">Login</button>
@@ -78,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <h2>Cadastro de Usuários</h2>
 
-        <form action="" method="POST">
+        <form action="cadastrar_usuario.php" method="POST">
             <label for="nome">Nome:</label>
             <input required type="text" name="nome" id="nome">
             <br><br>
