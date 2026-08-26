@@ -50,15 +50,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p> <?php echo $erro; ?></p>
         <?php endif; ?>
 
-        <h2>Login</h2>
+        <h2>Cadastro de Animais</h2>
 
         <form action="" method="POST">
             <label for="nome">Nome:</label>
             <input required type="text" name="nome" id="nome">
             <br><br>
             
-            <label for="email">Email:</label>
-            <input required type="email" name="email" id="email">
+            <label for="animal">Animal:</label>
+            <input required type="animal" name="animal" id="animal">
+            <br><br>
+
+            <label for="raca">Raça:</label>
+            <input required type="raca" name="raca" id="raca">
+            <br><br>
+            
+            <label for="idade">Idade:</label>
+            <input required type="idade" name="idade" id="idade">
+            <br><br>
+
+            <label for="dono">Dono:</label>
+            <input required type="dono" name="dono" id="dono">
             <br><br>
             
             <button type="submit">Login</button>
